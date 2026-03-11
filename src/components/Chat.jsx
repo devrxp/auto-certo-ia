@@ -30,6 +30,42 @@ const MarkdownText = makeMarkdownText({
   }
 });
 
+// Import the ready-to-use message components from assistant-ui
+import { AssistantMessage, UserMessage } from '@assistant-ui/react-ui';
+
+// Sub-componentes Customizados Decorativos
+const MyAssistantMessage = () => {
+  return (
+    <div className="relative mb-6">
+      <div className="flex gap-3 mt-4 mb-1 pl-1 items-center">
+         <div className="font-bold text-sm text-gray-900 flex items-center gap-2">
+           Bia 
+           <span className="text-[10px] bg-blue-100/80 text-blue-700 font-bold px-2 py-0.5 rounded-full ring-1 ring-blue-500/20 uppercase tracking-widest shadow-sm">NeoDrive 🤖</span>
+         </div>
+      </div>
+      <div className="pl-2">
+         <AssistantMessage />
+      </div>
+    </div>
+  );
+};
+
+const MyUserMessage = () => {
+  return (
+     <div className="relative mb-6 flex flex-col items-end">
+      <div className="flex gap-2 mt-4 mb-2 pr-2 items-center flex-row-reverse">
+         <div className="w-8 h-8 flex items-center justify-center bg-gray-200 text-gray-500 rounded-full shadow-sm ring-1 ring-gray-300/50">
+           👤
+         </div>
+         <div className="font-semibold text-sm text-gray-700">Você</div>
+      </div>
+      <div className="pr-2 w-full flex justify-end">
+         <UserMessage />
+      </div>
+    </div>
+  );
+};
+
 // Avatar Customizado da IA
 const AssistantAvatar = () => (
   <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-sm text-sm shrink-0">
@@ -203,6 +239,10 @@ export default function Chat({ onLogout }) {
           } else {
             reply = data.output ?? data.message ?? data.text ?? data.response ?? (typeof data === 'string' ? data : JSON.stringify(data));
           }
+
+          // Converte links brutos de imagem para Markdown dinamicamente caso o bot esqueça a tag
+          const IMAGE_REGEX = /(?<!\()(https?:\/\/[^\s]+?\.(?:jpg|jpeg|png|webp|avif|gif)(?:\?[^\s]*)?)(?!\))/gi;
+          reply = reply.replace(IMAGE_REGEX, '![]($1)');
 
           let currentReply = "";
           // Acelerar um pouco para a demonstração ser fluida: joga blocos sequenciais

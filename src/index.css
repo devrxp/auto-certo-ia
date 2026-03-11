@@ -90,3 +90,85 @@ html, body, #root {
 .delay-1000 {
   animation-delay: 1s;
 }
+
+/* ------------------------------------------------------------------
+   ASSISTANT-UI OVERRIDES 
+   ------------------------------------------------------------------ */
+
+/* Esconde as Iniciais Nativas (Fallbacks) "A" e "U" */
+.aui-avatar-fallback {
+  color: transparent !important;
+}
+
+/* Estilizando o Avatar do Bot (Bia) */
+.aui-assistant-message-root .aui-avatar-root {
+  background: linear-gradient(135deg, #2563eb, #4338ca) !important;
+  border-radius: 99px;
+  position: relative;
+  overflow: visible !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+.aui-assistant-message-root .aui-avatar-root::after {
+  content: "🤖";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+/* Injetando o Nome "Bia" */
+.aui-assistant-message-content {
+  position: relative;
+  padding-top: 1.5rem !important; /* Espaço pro nome */
+}
+.aui-assistant-message-content::before {
+  content: "Bia • NeoDrive Assistente";
+  position: absolute;
+  top: -6px;
+  left: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  background-color: #dbeafe;
+  padding: 2px 8px;
+  border-radius: 99px;
+  letter-spacing: 0.5px;
+}
+
+/* Estilizando o Avatar do Usuário (Você) */
+.aui-user-message-root .aui-avatar-root {
+  background-color: #e5e7eb !important;
+  border-radius: 99px;
+  position: relative;
+  overflow: visible !important;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+  border: 1px solid #d1d5db;
+}
+.aui-user-message-root .aui-avatar-root::after {
+  content: "👤";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: #6b7280;
+}
+
+/* Injetando o Nome "Você" */
+.aui-user-message-content {
+  position: relative;
+  padding-top: 1.25rem !important; /* Espaço pro nome */
+}
+.aui-user-message-content::before {
+  content: "Você";
+  position: absolute;
+  top: -8px;
+  right: 0px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
